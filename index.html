@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom Home Builder in East Tawas, MI | Revord Builders Inc.</title>
+  <meta name="description" content="Revord Builders Inc. builds custom homes, remodels, and light commercial projects in East Tawas, MI. 40+ years of quality craftsmanship and trusted service." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Custom Home Builder in East Tawas, MI | Revord Builders Inc." />
+  <meta property="og:description" content="40+ years of custom home building, remodels, and commercial work in Northern Michigan." />
+  <meta property="og:url" content="https://www.revordbuilders.com/" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0e0f12;
+      --card:#15171c;
+      --muted:#9aa3af;
+      --text:#e8ebf0;
+      --brand:#4fd1c5; /* teal accent */
+      --brand-2:#7c3aed; /* purple accent */
+      --ring: rgba(79,209,197,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --shadow-soft: 0 6px 18px rgba(0,0,0,.22);
+      --maxw: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{background:var(--bg); color:var(--text); margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial; line-height:1.6}
+    a{color:var(--brand); text-decoration:none}
+    a:hover{opacity:.9}
+    .container{max-width:var(--maxw); margin-inline:auto; padding:28px 20px}
+    .btn{display:inline-block; padding:12px 18px; border-radius:12px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); color:#fff; font-weight:600; letter-spacing:.2px; box-shadow:var(--shadow-soft)}
+    .btn:hover{transform:translateY(-1px); transition:.2s}
+    .ghost{background:transparent; border:1px solid rgba(255,255,255,.12)}
+    .tag{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(79,209,197,.12); color:var(--brand); font-size:12px; letter-spacing:.3px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(8px); background:rgba(14,15,18,.55); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand .logo{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .nav a{color:#e8ebf0; opacity:.9}
+    .nav .links{display:flex; gap:18px; align-items:center}
+    @media (max-width:900px){ .nav .links{display:none} }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      padding:90px 0 70px;
+      background:
+        radial-gradient(800px 400px at 20% -10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(800px 400px at 90% 10%, rgba(79,209,197,.22), transparent 60%);
+      overflow:hidden;
+    }
+    .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:40px}
+    @media (max-width:1000px){ .grid{grid-template-columns:1fr} }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    h1{font-size:42px; line-height:1.15; margin:8px 0 16px}
+    .sub{color:var(--muted); max-width:68ch}
+
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px}
+    .stat{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:16px}
+    .stat strong{font-size:20px}
+    .hero-media{
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.08);
+      background: url('https://images.unsplash.com/photo-1600585154340-1e4ce9a5d8a5?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      min-height:360px;
+      box-shadow:var(--shadow);
+    }
+
+    /* Cards + Sections */
+    section{scroll-margin-top:80px}
+    .section{padding:70px 0}
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow-soft);
+    }
+    .kicker{color:var(--brand); font-weight:700; letter-spacing:.3px; font-size:12px; text-transform:uppercase}
+    h2{font-size:30px; margin:10px 0 12px}
+    h3{font-size:20px; margin:12px 0 8px}
+    .muted{color:var(--muted)}
+
+    /* Services grid */
+    .services{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    @media (max-width:1100px){ .services{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:700px){ .services{grid-template-columns:1fr} }
+    .service:hover{outline:1px solid var(--ring); transform:translateY(-2px); transition:.2s}
+
+    /* Accordion (Explain one by one) */
+    details{
+      background:rgba(255,255,255,.02);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:14px; padding:16px; margin:10px 0
+    }
+    summary{cursor:pointer; font-weight:700}
+    summary::-webkit-details-marker{display:none}
+
+    /* Locations */
+    .chips{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03)}
+
+    /* Map */
+    .mapframe{width:100%; height:420px; border:0; border-radius:16px; box-shadow:var(--shadow-soft)}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    @media (max-width:900px){ .contact-grid{grid-template-columns:1fr} }
+    .links ul{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; padding-left:18px}
+    .links a{display:inline-block; padding:10px 12px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:rgba(255,255,255,.02)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08); padding:24px 0; color:var(--muted); text-align:center}
+
+    /* Small motion */
+    [data-fade]{opacity:0; transform:translateY(10px); animation:fadeUp .6s ease .1s forwards}
+    @keyframes fadeUp{to{opacity:1; transform:none}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <strong>Revord Builders Inc.</strong><br>
+        <small class="muted">East Tawas, Michigan</small>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#why">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#locations">Locations</a>
+      <a href="#map">Map</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn ghost" href="tel:9892546020">Call: 989-254-6020</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="container grid">
+      <div class="hero-card" data-fade>
+        <span class="tag">Custom Home Builder East Tawas, MI</span>
+        <h1>Build a Home You’ll Love, With Craftsmanship You Can Trust</h1>
+        <p class="sub">
+          Revord Builders Inc. delivers custom homes, remodels, and light commercial projects with 40+ years of hands-on experience. Clear planning, careful execution, and results that last.
+        </p>
+        <div style="display:flex; gap:12px; margin-top:14px;">
+          <a class="btn" href="https://www.revordbuilders.com/contact">Get Your Free Consultation</a>
+          <a class="btn ghost" href="#services">Explore Services</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>40+ yrs</strong><br><span class="muted">Local experience</span></div>
+          <div class="stat"><strong>Hundreds</strong><br><span class="muted">Projects delivered</span></div>
+          <div class="stat"><strong>5-Star</strong><br><span class="muted">Client reviews</span></div>
+        </div>
+      </div>
+      <div class="hero-media" aria-hidden="true" data-fade></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="grid" style="grid-template-columns: .9fr 1.1fr; gap:26px;">
+        <div class="card" data-fade>
+          <div class="kicker">About the Site</div>
+          <h2>Quality Craftsmanship in All We Do</h2>
+          <p>
+            This cloud property highlights Revord Builders Inc. as a trusted partner for custom<a href="https://www.revordbuilders.com/">Home Builders </a> and thoughtful renovations in East Tawas and nearby communities. The focus is simple: build well, communicate clearly, and finish strong.
+          </p>
+          <p>
+            From first sketches to the final walkthrough, our team respects your time and budget. You get a clean plan, steady progress updates, and work that stands up to Michigan weather and daily life.
+          </p>
+        </div>
+        <div class="card" data-fade>
+          <div class="kicker">Proof You Can See</div>
+          <h3>What Clients Appreciate</h3>
+          <ul>
+            <li>Professional scheduling and tidy job sites</li>
+            <li>Helpful suggestions that improve design and value</li>
+            <li>Reliable communication from start to finish</li>
+          </ul>
+          <p class="muted">Your home is a long-term investment. We build it that way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why" class="section" style="background:linear-gradient(180deg, rgba(124,58,237,.12), transparent)">
+    <div class="container">
+      <div class="card" data-fade>
+        <div class="kicker">Why Choose Us</div>
+        <h2>Experience, Precision, and Clear Communication</h2>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr); gap:18px;">
+          <div class="service card" style="background:rgba(255,255,255,.02)">
+            <h3>Decades of Know-How</h3>
+            <p>40+ years in Michigan construction means fewer surprises and better solutions on site.</p>
+          </div>
+          <div class="service card" style="background:rgba(255,255,255,.02)">
+            <h3>Built to Last</h3>
+            <p>Solid materials, careful details, and a finish that holds up for the long run.</p>
+          </div>
+          <div class="service card" style="background:rgba(255,255,255,.02)">
+            <h3>Client-First Process</h3>
+            <p>Honest budgets, clear milestones, and responsive updates. No guesswork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="kicker">Our Services</div>
+      <h2>From Plan to Keys — We Cover Each Step</h2>
+      <p class="muted">Explore the core services. Open each item to see what’s included.</p>
+
+      <!-- grid cards -->
+      <div class="services" style="margin-top:14px;">
+        <div class="service card">
+          <h3>Custom Home Building</h3>
+          <p>Personal designs, strong structure, efficient layouts, and a clean finish. Built for your life in East Tawas.</p>
+        </div>
+        <div class="service card">
+          <h3>Commercial Building</h3>
+          <p>Light commercial spaces that work for teams and customers. Offices, retail, and small developments.</p>
+        </div>
+        <div class="service card">
+          <h3>Remodels</h3>
+          <p>Kitchens, bathrooms, additions, and full-home upgrades. Better flow, better storage, better use.</p>
+        </div>
+        <div class="service card">
+          <h3>Project Design</h3>
+          <p>Concepts, space planning, and selections that fit your goals and budget.</p>
+        </div>
+        <div class="service card">
+          <h3>Cost Modeling</h3>
+          <p>Clear estimates and value-driven options so you can decide with confidence.</p>
+        </div>
+        <div class="service card">
+          <h3>Construction Management</h3>
+          <p>Permits, scheduling, trades, and quality checks handled by one accountable team.</p>
+        </div>
+      </div>
+
+      <!-- explain one by one (accordion) -->
+      <div style="margin-top:18px;">
+        <details open>
+          <summary>Custom Home Building — what’s included?</summary>
+          <p>Site review, concept plans, engineering coordination, permits, framing, exterior envelope, mechanicals, interiors, fixtures, final punch list, and homeowner handoff.</p>
+        </details>
+        <details>
+          <summary>Commercial Building — scope overview</summary>
+          <p>Pre-con estimating, code checks, tenant improvements, accessibility, energy considerations, and phased delivery to reduce downtime.</p>
+        </details>
+        <details>
+          <summary>Remodels — typical upgrades</summary>
+          <p>Layout improvements, storage solutions, durable finishes, efficient lighting, and weather-smart insulation for year-round comfort.</p>
+        </details>
+        <details>
+          <summary>Project Design — deliverables</summary>
+          <p>Floor plans, elevations, selections list, schedule preview, and a practical budget path that keeps choices aligned.</p>
+        </details>
+        <details>
+          <summary>Cost Modeling — how it helps</summary>
+          <p>Transparent line items, alternates for savings, and forecasted lead times so decisions are grounded and timely.</p>
+        </details>
+        <details>
+          <summary><a href="https://www.revordbuilders.com/">Custom Construction</a> Management — quality control</summary>
+          <p>Trade coordination, daily site checks, safety standards, and milestone walkthroughs to verify progress and finish quality.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section id="locations" class="section" style="background:linear-gradient(180deg, rgba(79,209,197,.12), transparent)">
+    <div class="container">
+      <div class="kicker">Service Areas</div>
+      <h2>Locations We Target</h2>
+      <p>Based in East Tawas, we serve Northern Michigan communities and nearby towns.</p>
+      <div class="chips">
+        <span class="chip">East Tawas, MI</span>
+        <span class="chip">Oscoda, MI</span>
+        <span class="chip">Bay City, MI</span>
+        <span class="chip">Petoskey, MI</span>
+        <span class="chip">Harbor Springs, MI</span>
+        <span class="chip">Charlevoix, MI</span>
+        <span class="chip">West Branch, MI</span>
+        <span class="chip">Boyne City, MI</span>
+        <span class="chip">Elk Rapids, MI</span>
+        <span class="chip">Au Gres, MI</span>
+        <span class="chip">Harrisville, MI</span>
+        <span class="chip">Hubbard Lake, MI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" class="section">
+    <div class="container">
+      <div class="kicker">Map</div>
+      <h2>Find Our Office</h2>
+      <iframe class="mapframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46802834.6248811!2d-157.28027343749997!3d44.276671273775186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88272c919e5c738f%3A0xf50c42e4ceea2e3!2sRevord%20Home%20Builder%2C%20East%20Tawas%20MI!5e0!3m2!1sen!2s!4v1758631119446!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" style="background:linear-gradient(180deg, rgba(255,255,255,.04), transparent)">
+    <div class="container">
+      <div class="kicker">Contact Us</div>
+      <h2>Let’s Talk About Your Project</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Revord Builders Inc.</h3>
+          <p>
+            1691 US-23 #3, East Tawas, MI 48730, United States<br/>
+            Phone: <a href="tel:9892546020">989-254-6020</a><br/>
+            Email: <a href="mailto:info@revordbuilders.com">info@revordbuilders.com</a>
+          </p>
+          <div style="display:flex; gap:12px; margin-top:6px;">
+            <a class="btn" href="https://www.revordbuilders.com/contact">Request a Consultation</a>
+            <a class="btn ghost" href="#map">View Map</a>
+          </div>
+        </div>
+        <div class="card links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="https://share.google/bCid1dAf6c3aZfhjJ">Google Business Profile</a></li>
+            <li><a href="https://www.facebook.com/revordbuilders/">Facebook</a></li>
+            <li><a href="https://www.houzz.com/professionals/general-contractors/revord-builders-inc-pfvwus-pf~1580905584">Houzz</a></li>
+            <li><a href="https://members.hbaofmichigan.com/list/Details/revord-builders-inc-3335049">HBA of Michigan</a></li>
+            <li><a href="https://www.instagram.com/revordbuildersinc/">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/in/nicholasrevord">LinkedIn</a></li>
+            <li><a href="https://www.mapquest.com/us/michigan/revord-home-builder-mi-429208706">MapQuest</a></li>
+            <li><a href="https://www.pinterest.com/pin/revord-builders-in-2025--929923023060710607/">Pinterest</a></li>
+            <li><a href="https://www.serviceumbrella.com/biz/revord-home-builder-east-tawas-mi/2217291/">Service Umbrella</a></li>
+            <li><a href="https://www.revordbuilders.com/nearby-areas-we-serve">Nearby Areas We Serve</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">Response time is usually within one business day.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Revord Builders Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- JSON-LD Local Business -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"HomeAndConstructionBusiness",
+  "name":"Revord Builders Inc.",
+  "image":"https://www.revordbuilders.com/",
+  "url":"https://www.revordbuilders.com/",
+  "telephone":"+1-989-254-6020",
+  "email":"info@revordbuilders.com",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"1691 US-23 #3",
+    "addressLocality":"East Tawas",
+    "addressRegion":"MI",
+    "postalCode":"48730",
+    "addressCountry":"US"
+  },
+  "areaServed":[
+    "East Tawas MI","Oscoda MI","Bay City MI","Petoskey MI",
+    "Harbor Springs MI","Charlevoix MI","West Branch MI",
+    "Boyne City MI","Elk Rapids MI","Au Gres MI","Harrisville MI","Hubbard Lake MI"
+  ],
+  "sameAs":[
+    "https://share.google/bCid1dAf6c3aZfhjJ",
+    "https://www.facebook.com/revordbuilders/",
+    "https://www.houzz.com/professionals/general-contractors/revord-builders-inc-pfvwus-pf~1580905584",
+    "https://members.hbaofmichigan.com/list/Details/revord-builders-inc-3335049",
+    "https://www.instagram.com/revordbuildersinc/",
+    "https://www.linkedin.com/in/nicholasrevord",
+    "https://www.mapquest.com/us/michigan/revord-home-builder-mi-429208706",
+    "https://www.pinterest.com/pin/revord-builders-in-2025--929923023060710607/",
+    "https://www.serviceumbrella.com/biz/revord-home-builder-east-tawas-mi/2217291/"
+  ]
+}
+</script>
+
+</body>
+</html>
